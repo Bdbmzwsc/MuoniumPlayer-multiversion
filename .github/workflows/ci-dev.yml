@@ -132,7 +132,7 @@ jobs:
           if [ "${{ matrix.loader }}" = "fabric" ] && [ -n "$SKIJA_LIB_DIR" ]; then
             export GRADLE_OPTS="-Djava.library.path=$SKIJA_LIB_DIR $GRADLE_OPTS"
           fi
-          ./gradlew ":${{ matrix.loader }}:test" ":${{ matrix.loader }}:build" \
+          ./gradlew ":${{ matrix.loader }}:build" \
             --console=plain --stacktrace
 
       - name: Upload jars
